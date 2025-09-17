@@ -1,9 +1,9 @@
-<?php
+ <?php
 
 session_start();
-if(!isset($_SESSION['user_id'])) {
-   header("Location: login.php");
-  exit ();
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit ();
 }
 
 require_once 'conn.php';
@@ -19,17 +19,17 @@ try {
             $stmt->bind_param("i", $id);
             if ($stmt->execute()) {
                 session_start();
-                $_SESSION['message'] = "Tarefa excluida com sucesso!";
-                $_SESSION['message_type'] = "danger";
+                $_SESSION['message'] = 'Tarefa excluída com sucesso!.';
+                $_SESSION['message_type'] = 'success';
+
                 header("Location: index.php");
                 exit();
             } else {
                 session_start();
-                $_SESSION['message'] = "Erro ao excluir a tarefa.";
+                $_SESSION['message'] = 'Erro ao excluir a tarefa.';
                 $_SESSION['message_type'] = 'danger';
                 throw new Exception("Erro ao executar a exclusão: " . $stmt->error);
             }
-
             $stmt->close();
         } else {
             throw new Exception("Erro ao preparar a consulta: " . $conn->error);
